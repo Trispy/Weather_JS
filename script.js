@@ -1,16 +1,16 @@
 const url =
 	'https://api.open-meteo.com/v1/forecast?';
-const apiKey =
-	'f00c38e0279b7bc85480c3fe775d518c';
 
 $(document).ready(function () {
-	weatherFn('Pune');
+	weatherFn('Miami');
 });
 
 async function weatherFn(cName) {
     const c_res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cName}`);
     const c_data = await c_res.json();
-    if (!c_res.ok) {
+	console.log(c_res)
+	console.log(cName)
+    if (!c_res.ok || cName == "") {
 			alert('City not found. Please try again.');
 		}
 	const temp =
